@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBreeze | Premium Laundry & Dry Cleaning Services</title>
+    <meta name="description"
+        content="Experience premium laundry and dry cleaning services. Fast pickup, eco-friendly cleaning, and dynamic booking with email confirmations.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS SDK CDN -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar-container">
+        <nav class="navbar" id="navbar">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <span class="logo-text">Aqua<span>Breeze</span></span>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="username" id="username-display">Santosh</span>
+                </div>
+                <button class="settings-btn" id="open-settings-btn" title="EmailJS Settings">
+                    <i class="fa-solid fa-cog"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-container">
+                <!-- Left Div: Content -->
+                <div class="hero-content">
+                    <span class="badge"><i class="fa-solid fa-sparkles"></i> 100% Eco-Friendly Laundry</span>
+                    <h1 class="hero-title">Fresh Clothes, <br><span>Zero Effort.</span></h1>
+                    <p class="hero-desc">
+                        Enjoy premium, professional laundry services at your doorstep. We wash, fold, dry clean, and
+                        iron your garments with extreme care, giving you more time for what matters.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="hero-cta-btn">
+                            <span>Book a Service Today</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#services" class="btn btn-secondary">
+                            <span>Explore Services</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-features">
+                        <div class="feat-item">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span>Free Pickup</span>
+                        </div>
+                        <div class="feat-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>24h Turnaround</span>
+                        </div>
+                        <div class="feat-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Care Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Div: Image -->
+                <div class="hero-image-container">
+                    <div class="image-wrapper">
+                        <img src="assets/laundry_hero.png" alt="AquaBreeze Modern Laundry Service" class="hero-img">
+                        <div class="floating-card bubble-1">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <h4>Express Delivery</h4>
+                                <p>Ready in 24 hours</p>
+                            </div>
+                        </div>
+                        <div class="floating-card bubble-2">
+                            <i class="fa-solid fa-star"></i>
+                            <div>
+                                <h4>4.9 Rating</h4>
+                                <p>On Google Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Overview (Achievements) Section -->
+        <section class="achievements-section">
+            <div class="achievements-container">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="15">15+</h3>
+                        <p class="stat-label">Laundry Services</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="240">240+</h3>
+                        <p class="stat-label">Happy Customers</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-number" data-target="2">2+</h3>
+                        <p class="stat-label">Years of Experience</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section" id="about">
+            <div class="section-header">
+                <span class="sub-title">Who We Are</span>
+                <h2>Why Choose AquaBreeze?</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fa-solid fa-soap"></i>
+                    </div>
+                    <h3>Premium Detergents</h3>
+                    <p>We use hypoallergenic, dermatologically-tested soaps and softeners to preserve fabrics and
+                        protect sensitive skin.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fa-solid fa-temperature-empty"></i>
+                    </div>
+                    <h3>Temperature Controlled</h3>
+                    <p>Different fabrics require different care. We wash each fabric at optimal temperatures recommended
+                        by clothing tags.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3>Eco-Friendly Cleaning</h3>
+                    <p>Our energy-efficient washers use 40% less water and electricity, keeping your footprint green
+                        while maintaining premium freshness.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Services Section -->
+        <section class="booking-section" id="services">
+            <div class="section-header">
+                <span class="sub-title">Book Online</span>
+                <h2>Customize Your Laundry Order</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="booking-container">
+                <!-- Left Div: Services Display List -->
+                <div class="services-list-container">
+                    <div class="services-card-header">
+                        <h3>Available Services</h3>
+                        <p class="subtitle-hint">Select services and quantities to add them to your cart.</p>
+                    </div>
+
+                    <div class="services-items-grid" id="services-grid">
+                        <!-- Services dynamically generated in app.js -->
+                    </div>
+
+                    <div class="services-card-footer">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span>Add items to the cart by clicking the "Add Items" button. Adjust quantities as
+                            needed.</span>
+                    </div>
+                </div>
+
+                <!-- Right Div: Cart Details & Booking Form -->
+                <div class="cart-and-form-container">
+
+                    <!-- First Div: Cart Summary -->
+                    <div class="cart-summary-card">
+                        <div class="cart-header">
+                            <h3 class="card-title"><i class="fa-solid fa-shopping-basket"></i> Your Selected Items</h3>
+                            <span class="items-count-badge" id="cart-count">0 items</span>
+                        </div>
+
+                        <!-- Dynamic Cart List -->
+                        <div class="cart-items-list" id="cart-items-list">
+                            <div class="empty-cart-state">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                                <p>Your cart is empty. Add services from the list.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom of First Div: Total Amount -->
+                        <div class="cart-total-row">
+                            <span>Estimated Total:</span>
+                            <span class="total-amount" id="total-amount">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Second Div: Booking Details Form -->
+                    <div class="booking-form-card">
+                        <div class="form-header">
+                            <h3 class="card-title"><i class="fa-solid fa-calendar-alt"></i> Book Now</h3>
+                            <p>Enter your contact details to schedule your appointment.</p>
+                        </div>
+
+                        <form id="booking-form" novalidate>
+                            <div class="form-group">
+                                <label for="fullname">Full Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+                                </div>
+                                <span class="error-msg" id="fullname-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                </div>
+                                <span class="error-msg" id="email-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required>
+                                </div>
+                                <span class="error-msg" id="phone-error"></span>
+                            </div>
+
+                            <!-- Book Now button at the bottom of the second div -->
+                            <button type="submit" class="btn btn-primary btn-block" id="book-submit-btn">
+                                <span>Book Now</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section class="contact-section" id="contact">
+            <div class="section-header">
+                <span class="sub-title">Get in Touch</span>
+                <h2>Contact Our Help Desk</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info-grid">
+                    <div class="contact-item-card">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Shop 14, Block C, Sector 18, Noida, Uttar Pradesh, 201301</p>
+                        </div>
+                    </div>
+                    <div class="contact-item-card">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 1800 120 9274</p>
+                        </div>
+                    </div>
+                    <div class="contact-item-card">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@aquabreeze-laundry.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Sunday: 7:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <span class="logo-text">Aqua<span>Breeze</span></span>
+            </div>
+            <p>&copy; 2026 AquaBreeze Laundry. All rights reserved. Created for Tutedude Assignment 4.</p>
+        </div>
+    </footer>
+
+    <!-- EmailJS Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cog"></i> EmailJS Configuration</h3>
+                <button class="close-modal-btn" id="close-settings-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-intro">
+                    This application uses EmailJS to send email order confirmations. Configure your credentials below to
+                    test live email sends. If left blank, the app will run in <strong>Simulation Mode</strong>.
+                </p>
+                <div class="form-group">
+                    <label for="ejs-public-key">Public Key (User ID)</label>
+                    <input type="text" id="ejs-public-key" placeholder="e.g. user_abcdef123456">
+                </div>
+                <div class="form-group">
+                    <label for="ejs-service-id">Service ID</label>
+                    <input type="text" id="ejs-service-id" placeholder="e.g. service_gmail">
+                </div>
+                <div class="form-group">
+                    <label for="ejs-template-id">Template ID</label>
+                    <input type="text" id="ejs-template-id" placeholder="e.g. template_laundry_order">
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-secondary" id="ejs-clear-btn">Clear Credentials</button>
+                    <button class="btn btn-primary" id="ejs-save-btn">Save Credentials</button>
+                </div>
+
+                <div class="info-alert">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <div>
+                        <strong>Template Parameters Sent:</strong>
+                        <ul class="template-keys">
+                            <li><code>to_name</code>: Customer name</li>
+                            <li><code>to_email</code>: Customer email</li>
+                            <li><code>customer_phone</code>: Customer phone number</li>
+                            <li><code>order_details</code>: List of items with price and quantity</li>
+                            <li><code>total_amount</code>: Calculated order total</li>
+                            <li><code>order_date</code>: Formatted appointment date & time</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript File -->
+    <script src="app.js"></script>
+</body>
+
+</html>
