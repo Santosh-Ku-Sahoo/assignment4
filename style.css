@@ -1,6 +1,4 @@
-/* ==========================================================================
-   CSS Reset & Base Styles
-   ========================================================================== */
+/* Base Styles */
 
 :root {
     --primary: #0284c7;
@@ -84,9 +82,7 @@ img {
     display: block;
 }
 
-/* ==========================================================================
-   Utility Components & Buttons
-   ========================================================================== */
+/* Buttons & Badges */
 
 .btn {
     display: inline-flex;
@@ -142,9 +138,7 @@ img {
     border: 1px solid rgba(var(--primary-rgb), 0.15);
 }
 
-/* ==========================================================================
-   Header & Navbar (Responsive)
-   ========================================================================== */
+/* Navigation */
 
 .navbar-container {
     position: fixed;
@@ -302,9 +296,7 @@ img {
     transition: var(--transition);
 }
 
-/* ==========================================================================
-   Hero Section
-   ========================================================================== */
+/* Hero Block */
 
 .hero-section {
     padding: 140px 24px 80px;
@@ -446,9 +438,7 @@ img {
     font-size: 1.5rem;
 }
 
-/* ==========================================================================
-   Service Overview (Achievements) Section
-   ========================================================================== */
+/* Stats styles */
 
 .achievements-section {
     width: 100%;
@@ -529,9 +519,7 @@ img {
     font-weight: 500;
 }
 
-/* ==========================================================================
-   Section Headers
-   ========================================================================== */
+/* Section Headers */
 
 .section-header {
     text-align: center;
@@ -562,9 +550,7 @@ img {
     border-radius: 2px;
 }
 
-/* ==========================================================================
-   About Section
-   ========================================================================== */
+/* Info cards */
 
 .about-section {
     max-width: 1200px;
@@ -617,9 +603,7 @@ img {
     font-size: 0.95rem;
 }
 
-/* ==========================================================================
-   Booking Services Section
-   ========================================================================== */
+/* Booking Section */
 
 .booking-section {
     max-width: 1200px;
@@ -822,14 +806,14 @@ img {
     font-size: 1.1rem;
 }
 
-/* Right Div: Cart & Booking Form Stack */
+/* Form and cart wrappers */
 .cart-and-form-container {
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
 
-/* First Div: Cart Summary */
+/* Cart card */
 .cart-summary-card {
     background-color: #ffffff;
     border-radius: var(--radius-md);
@@ -943,7 +927,7 @@ img {
     color: var(--primary-dark);
 }
 
-/* Second Div: Booking Form Card */
+/* Details form */
 .booking-form-card {
     background-color: #ffffff;
     border-radius: var(--radius-md);
@@ -1039,9 +1023,7 @@ img {
     display: block;
 }
 
-/* ==========================================================================
-   Contact Section
-   ========================================================================== */
+/* Support contacts */
 
 .contact-section {
     background-color: var(--neutral-100);
@@ -1099,9 +1081,7 @@ img {
     font-size: 0.85rem;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/* Footer */
 
 .main-footer {
     background-color: var(--neutral-900);
@@ -1142,9 +1122,7 @@ img {
     color: var(--neutral-400);
 }
 
-/* ==========================================================================
-   EmailJS Settings Modal (Glassmorphism Modal)
-   ========================================================================== */
+/* Config Modal */
 
 .modal-overlay {
     position: fixed;
@@ -1272,9 +1250,7 @@ img {
     color: var(--neutral-800);
 }
 
-/* ==========================================================================
-   Toast Notification Banner
-   ========================================================================== */
+/* Feedback Alert Banners */
 
 .toast-container {
     position: fixed;
@@ -1332,9 +1308,7 @@ img {
     color: var(--neutral-600);
 }
 
-/* ==========================================================================
-   Animations
-   ========================================================================== */
+/* Keyframes */
 
 @keyframes pulse {
     0% {
@@ -1368,9 +1342,7 @@ img {
     }
 }
 
-/* ==========================================================================
-   Responsive Media Queries (RWD)
-   ========================================================================== */
+/* Media responsiveness */
 
 @media (max-width: 992px) {
     .hero-container {

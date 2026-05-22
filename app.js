@@ -1,57 +1,51 @@
-// ==========================================================================
-// Services Data Definition
-// ==========================================================================
-const LAUNDRY_SERVICES = [
+// Services data list
+const laundryServices = [
     {
         id: 'wash-fold',
         name: 'Wash & Fold',
         price: 99.00,
         icon: 'fa-shirt',
-        desc: 'Standard machine wash and tumble dry, neatly folded.'
+        desc: 'Regular machine wash and drying. Neatly folded.'
     },
     {
         id: 'dry-cleaning',
         name: 'Dry Cleaning',
         price: 249.00,
         icon: 'fa-user-tie',
-        desc: 'Eco-friendly chemical cleaning for delicate, structured garments.'
+        desc: 'Professional chemical clean for delicate fabrics.'
     },
     {
         id: 'steam-ironing',
         name: 'Steam Ironing',
         price: 49.00,
         icon: 'fa-temperature-high',
-        desc: 'Wrinkle-free crisp steam pressing for shirts, trousers, and dresses.'
+        desc: 'Wrinkle-free pressing with high-quality steam irons.'
     },
     {
         id: 'bedding-wash',
         name: 'Duvet & Bedding Wash',
         price: 349.00,
         icon: 'fa-bed',
-        desc: 'Deep sanitation wash for heavy comforters, sheets, and pillows.'
+        desc: 'Deep clean wash for heavy bedsheets, blankets, and pillows.'
     },
     {
         id: 'express-wash',
         name: 'Express Clean & Dry',
         price: 199.00,
         icon: 'fa-bolt',
-        desc: 'High-speed priority wash and dry ready in under 4 hours.'
+        desc: 'Fast wash and dry service, completed in under 4 hours.'
     }
 ];
 
-// ==========================================================================
-// Application State
-// ==========================================================================
-let cart = {}; // Format: { [serviceId]: quantity }
-let emailjsConfig = {
+// Keep track of cart items and EmailJS options
+let orderCart = {};
+let ejsSettings = {
     publicKey: '',
     serviceId: '',
     templateId: ''
 };
 
-// ==========================================================================
-// DOM Elements
-// ==========================================================================
+// DOM elements for page interaction
 const servicesGrid = document.getElementById('services-grid');
 const cartItemsList = document.getElementById('cart-items-list');
 const cartCount = document.getElementById('cart-count');
@@ -63,7 +57,7 @@ const navMenu = document.getElementById('nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 const usernameDisplay = document.getElementById('username-display');
 
-// Settings Modal Elements
+// Elements for config modal
 const settingsModal = document.getElementById('settings-modal');
 const openSettingsBtn = document.getElementById('open-settings-btn');
 const closeSettingsBtn = document.getElementById('close-settings-btn');
@@ -73,119 +67,113 @@ const ejsTemplateId = document.getElementById('ejs-template-id');
 const ejsSaveBtn = document.getElementById('ejs-save-btn');
 const ejsClearBtn = document.getElementById('ejs-clear-btn');
 
-// Toast Container
+// Notifications
 const toastContainer = document.getElementById('toast-container');
 
-// ==========================================================================
-// Initialization
-// ==========================================================================
-document.addEventListener('DOMContentLoaded', () => {
-    loadSettings();
-    renderServices();
-    updateCartUI();
-    setupEventListeners();
-    setupIntersectionObserver();
-    setupStatsAnimation();
+// Startup initialization
+window.addEventListener('DOMContentLoaded', () => {
+    fetchSavedConfig();
+    drawServices();
+    refreshCartUI();
+    initEvents();
+    initScrollSpy();
+    initNumbersAnimation();
 });
 
-// ==========================================================================
-// Load & Save Configuration Settings (EmailJS)
-// ==========================================================================
-function loadSettings() {
-    const savedConfig = localStorage.getItem('ejs_config');
-    if (savedConfig) {
+// Load settings from local storage
+function fetchSavedConfig() {
+    const savedData = localStorage.getItem('ejs_config');
+    if (savedData) {
         try {
-            emailjsConfig = JSON.parse(savedConfig);
-            ejsPublicKey.value = emailjsConfig.publicKey || '';
-            ejsServiceId.value = emailjsConfig.serviceId || '';
-            ejsTemplateId.value = emailjsConfig.templateId || '';
+            ejsSettings = JSON.parse(savedData);
+            ejsPublicKey.value = ejsSettings.publicKey || '';
+            ejsServiceId.value = ejsSettings.serviceId || '';
+            ejsTemplateId.value = ejsSettings.templateId || '';
             
-            // Initialize EmailJS SDK if public key exists
-            if (emailjsConfig.publicKey) {
+            if (ejsSettings.publicKey) {
                 emailjs.init({
-                    publicKey: emailjsConfig.publicKey,
+                    publicKey: ejsSettings.publicKey,
                 });
             }
-        } catch (e) {
-            console.error('Error parsing saved EmailJS config:', e);
+        } catch (err) {
+            console.error('Failed to parse EmailJS settings:', err);
         }
     }
 }
 
-function saveSettings() {
-    emailjsConfig = {
+// Save modal settings to storage
+function saveModalConfig() {
+    ejsSettings = {
         publicKey: ejsPublicKey.value.trim(),
         serviceId: ejsServiceId.value.trim(),
         templateId: ejsTemplateId.value.trim()
     };
     
-    localStorage.setItem('ejs_config', JSON.stringify(emailjsConfig));
+    localStorage.setItem('ejs_config', JSON.stringify(ejsSettings));
     
-    if (emailjsConfig.publicKey) {
+    if (ejsSettings.publicKey) {
         emailjs.init({
-            publicKey: emailjsConfig.publicKey,
+            publicKey: ejsSettings.publicKey,
         });
-        showToast('Settings Saved', 'EmailJS has been successfully configured!', 'success');
+        showNotification('Settings Saved', 'EmailJS has been successfully configured!', 'success');
     } else {
-        showToast('Settings Saved', 'Simulation Mode is active.', 'info');
+        showNotification('Settings Saved', 'Simulation Mode is active.', 'info');
     }
     
-    closeModal();
+    hideModal();
 }
 
-function clearSettings() {
+// Reset configuration settings
+function clearModalConfig() {
     ejsPublicKey.value = '';
     ejsServiceId.value = '';
     ejsTemplateId.value = '';
     
-    emailjsConfig = {
+    ejsSettings = {
         publicKey: '',
         serviceId: '',
         templateId: ''
     };
     
     localStorage.removeItem('ejs_config');
-    showToast('Credentials Cleared', 'Switched back to Simulation Mode.', 'info');
-    closeModal();
+    showNotification('Credentials Cleared', 'Switched back to Simulation Mode.', 'info');
+    hideModal();
 }
 
-// ==========================================================================
-// Rendering Services List (Left Div)
-// ==========================================================================
-function renderServices() {
+// Draw the list of laundry services on the page
+function drawServices() {
     servicesGrid.innerHTML = '';
     
-    LAUNDRY_SERVICES.forEach(service => {
-        const qtyInCart = cart[service.id] || 0;
-        
+    laundryServices.forEach(item => {
+        const qtyInCart = orderCart[item.id] || 0;
         const card = document.createElement('div');
         card.className = 'service-item-card';
-        card.setAttribute('data-id', service.id);
+        card.setAttribute('data-id', item.id);
         
         card.innerHTML = `
             <div class="service-meta">
                 <div class="service-icon-box">
-                    <i class="fa-solid ${service.icon}"></i>
+                    <i class="fa-solid ${item.icon}"></i>
                 </div>
                 <div class="service-info">
-                    <h4>${service.name}</h4>
-                    <span class="service-price">₹${service.price.toFixed(0)}</span>
+                    <h4>${item.name}</h4>
+                    <span class="service-price">₹${item.price.toFixed(0)}</span>
                 </div>
             </div>
             <div class="service-controls">
                 ${qtyInCart > 0 ? `
                     <div class="qty-counter">
-                        <button class="qty-btn dec-btn" onclick="decrementItem('${service.id}')" title="Decrease Quantity">-</button>
+                        <button class="qty-btn dec-btn" onclick="decrementItem('${item.id}')" title="Decrease Quantity">-</button>
                         <span class="qty-val">${qtyInCart}</span>
-                        <button class="qty-btn inc-btn" onclick="incrementItem('${service.id}')" title="Increase Quantity">+</button>
+                        <button class="qty-btn inc-btn" onclick="incrementItem('${item.id}')" title="Increase Quantity">+</button>
                     </div>
                 ` : ''}
                 
                 <div class="action-buttons-wrapper" style="display: flex; gap: 8px;">
-                    <button class="btn-remove" onclick="removeItemCompletely('${service.id}')" ${qtyInCart === 0 ? 'disabled style="opacity: 0.4; cursor: not-allowed;"' : ''}>
+                    <button class="btn-remove" onclick="removeItemCompletely('${item.id}')" ${qtyInCart === 0 ? 'disabled style="opacity: 0.4; cursor: not-allowed;"' : ''}>
                         Remove Now
                     </button>
-                    <button class="btn-add" onclick="incrementItem('${service.id}')">
+                    <button class="btn-add" onclick="incrementItem('${item.id}')">
                         Add Items
                     </button>
                 </div>
@@ -196,69 +184,68 @@ function renderServices() {
     });
 }
 
-// ==========================================================================
-// Cart Operations
-// ==========================================================================
-window.incrementItem = function(serviceId) {
-    if (cart[serviceId]) {
-        cart[serviceId] += 1;
+// Cart operational functions
+window.incrementItem = function(itemId) {
+    if (orderCart[itemId]) {
+        orderCart[itemId] += 1;
     } else {
-        cart[serviceId] = 1;
-        showToast('Item Added', `${getServiceById(serviceId).name} added to cart.`, 'success');
+        orderCart[itemId] = 1;
+        const service = findService(itemId);
+        showNotification('Item Added', `${service.name} added to cart.`, 'success');
     }
-    updateCartUI();
-    renderServices();
+    refreshCartUI();
+    drawServices();
 };
 
-window.decrementItem = function(serviceId) {
-    if (cart[serviceId]) {
-        cart[serviceId] -= 1;
-        if (cart[serviceId] === 0) {
-            delete cart[serviceId];
-            showToast('Item Removed', `${getServiceById(serviceId).name} removed from cart.`, 'info');
+window.decrementItem = function(itemId) {
+    if (orderCart[itemId]) {
+        orderCart[itemId] -= 1;
+        if (orderCart[itemId] === 0) {
+            delete orderCart[itemId];
+            const service = findService(itemId);
+            showNotification('Item Removed', `${service.name} removed from cart.`, 'info');
         }
-        updateCartUI();
-        renderServices();
+        refreshCartUI();
+        drawServices();
     }
 };
 
-window.removeItemCompletely = function(serviceId) {
-    if (cart[serviceId]) {
-        delete cart[serviceId];
-        showToast('Item Removed', `${getServiceById(serviceId).name} removed from cart.`, 'info');
-        updateCartUI();
-        renderServices();
+window.removeItemCompletely = function(itemId) {
+    if (orderCart[itemId]) {
+        delete orderCart[itemId];
+        const service = findService(itemId);
+        showNotification('Item Removed', `${service.name} removed from cart.`, 'info');
+        refreshCartUI();
+        drawServices();
     }
 };
 
-function getServiceById(id) {
-    return LAUNDRY_SERVICES.find(s => s.id === id);
+function findService(id) {
+    return laundryServices.find(s => s.id === id);
 }
 
-// ==========================================================================
-// Updating Cart UI (Right Div Summary)
-// ==========================================================================
-function updateCartUI() {
+// Refresh the cart UI display elements
+function refreshCartUI() {
     cartItemsList.innerHTML = '';
-    let totalItems = 0;
-    let totalPrice = 0.00;
+    let totalItemsCount = 0;
+    let totalCostAmount = 0.00;
     
-    const cartEntries = Object.entries(cart);
+    const cartEntries = Object.entries(orderCart);
     
     if (cartEntries.length === 0) {
         cartItemsList.innerHTML = `
             <div class="empty-cart-state">
                 <i class="fa-solid fa-basket-shopping"></i>
-                <p>Your cart is empty. Add services from the list.</p>
+                <p>Your basket is waiting. Add some services!</p>
             </div>
         `;
     } else {
         cartEntries.forEach(([id, quantity]) => {
-            const service = getServiceById(id);
+            const service = findService(id);
             if (service) {
-                totalItems += quantity;
+                totalItemsCount += quantity;
                 const cost = service.price * quantity;
-                totalPrice += cost;
+                totalCostAmount += cost;
                 
                 const itemRow = document.createElement('div');
                 itemRow.className = 'cart-list-item';
@@ -274,155 +261,137 @@ function updateCartUI() {
         });
     }
     
-    // Update Badge & Total Price
-    cartCount.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
-    totalAmountDisplay.textContent = `₹${totalPrice.toFixed(0)}`;
+    cartCount.textContent = `${totalItemsCount} item${totalItemsCount !== 1 ? 's' : ''}`;
+    totalAmountDisplay.textContent = `₹${totalCostAmount.toFixed(0)}`;
 }
 
-// ==========================================================================
-// Event Listeners Setup
-// ==========================================================================
-function setupEventListeners() {
+// Attach listeners to DOM elements
+function initEvents() {
     // Scroll CTA Button in Hero
     heroCtaBtn.addEventListener('click', () => {
         const bookingSection = document.getElementById('services');
         bookingSection.scrollIntoView({ behavior: 'smooth' });
     });
     
-    // Hamburger Menu Settings
+    // Responsive Navbar Menu Toggle
     hamburger.addEventListener('click', () => {
         hamburger.classList.toggle('active');
         navMenu.classList.toggle('active');
     });
     
-    // Close Mobile Menu on Link Click
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
             
-            // Set active class visually
             navLinks.forEach(n => n.classList.remove('active'));
             link.classList.add('active');
         });
     });
     
-    // Modal Event Listeners
-    openSettingsBtn.addEventListener('click', openModal);
-    closeSettingsBtn.addEventListener('click', closeModal);
-    ejsSaveBtn.addEventListener('click', saveSettings);
-    ejsClearBtn.addEventListener('click', clearSettings);
+    // Modal buttons actions
+    openSettingsBtn.addEventListener('click', displayModal);
+    closeSettingsBtn.addEventListener('click', hideModal);
+    ejsSaveBtn.addEventListener('click', saveModalConfig);
+    ejsClearBtn.addEventListener('click', clearModalConfig);
     
-    // Close modal on clicking overlay
     settingsModal.addEventListener('click', (e) => {
         if (e.target === settingsModal) {
-            closeModal();
+            hideModal();
         }
     });
 
-    // Form Submit Hook
-    bookingForm.addEventListener('submit', handleFormSubmit);
+    bookingForm.addEventListener('submit', onSubmitBooking);
     
-    // Quick Form Field Input Event to Clear Errors
     const formInputs = bookingForm.querySelectorAll('input');
     formInputs.forEach(input => {
         input.addEventListener('input', () => {
-            clearFieldError(input);
+            resetFieldError(input);
         });
     });
 }
 
-// ==========================================================================
-// Modal Operations
-// ==========================================================================
-function openModal() {
+function displayModal() {
     settingsModal.classList.add('open');
 }
 
-function closeModal() {
+function hideModal() {
     settingsModal.classList.remove('open');
 }
 
-// ==========================================================================
-// Form Submission & EmailJS logic
-// ==========================================================================
-function handleFormSubmit(e) {
+// Handle details submission & EmailJS integrations
+function onSubmitBooking(e) {
     e.preventDefault();
     
-    // 1. Validate Form Fields
     const fullname = document.getElementById('fullname');
     const email = document.getElementById('email');
     const phone = document.getElementById('phone');
     
-    let isValid = true;
+    let validationPass = true;
     
     if (!fullname.value.trim()) {
-        showFieldError(fullname, 'Full name is required.');
-        isValid = false;
+        markFieldError(fullname, 'Full name is required.');
+        validationPass = false;
     } else {
-        clearFieldError(fullname);
+        resetFieldError(fullname);
     }
     
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const mailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email.value.trim()) {
-        showFieldError(email, 'Email address is required.');
-        isValid = false;
-    } else if (!emailRegex.test(email.value.trim())) {
-        showFieldError(email, 'Please enter a valid email address.');
-        isValid = false;
+        markFieldError(email, 'Email address is required.');
+        validationPass = false;
+    } else if (!mailRegex.test(email.value.trim())) {
+        markFieldError(email, 'Please enter a valid email address.');
+        validationPass = false;
     } else {
-        clearFieldError(email);
+        resetFieldError(email);
     }
     
     const phoneRegex = /^(?:\+91|0)?[6-9]\d{9}$/;
     if (!phone.value.trim()) {
-        showFieldError(phone, 'Phone number is required.');
-        isValid = false;
+        markFieldError(phone, 'Phone number is required.');
+        validationPass = false;
     } else if (!phoneRegex.test(phone.value.replace(/[\s-]/g, ''))) {
-        showFieldError(phone, 'Please enter a valid 10-digit Indian phone number.');
-        isValid = false;
+        markFieldError(phone, 'Please enter a valid 10-digit Indian phone number.');
+        validationPass = false;
     } else {
-        clearFieldError(phone);
+        resetFieldError(phone);
     }
     
-    // 2. Validate Cart state
-    const cartEntries = Object.entries(cart);
-    if (cartEntries.length === 0) {
-        showToast('Empty Cart', 'Please add at least one laundry service before booking.', 'error');
+    const cartItems = Object.entries(orderCart);
+    if (cartItems.length === 0) {
+        showNotification('Empty Cart', 'Please add at least one laundry service before booking.', 'error');
         return;
     }
     
-    if (!isValid) {
-        showToast('Validation Error', 'Please check the contact details form.', 'error');
+    if (!validationPass) {
+        showNotification('Validation Error', 'Please check the contact details form.', 'error');
         return;
     }
     
-    // 3. Compile Order Data
-    let orderDetailsText = '';
-    let totalCost = 0.00;
+    let orderTextPayload = '';
+    let finalBillSum = 0.00;
     
-    cartEntries.forEach(([id, quantity]) => {
-        const service = getServiceById(id);
+    cartItems.forEach(([id, quantity]) => {
+        const service = findService(id);
         if (service) {
             const cost = service.price * quantity;
-            totalCost += cost;
-            orderDetailsText += `${service.name} (Qty: ${quantity}) - ₹${cost.toFixed(0)}\n`;
+            finalBillSum += cost;
+            orderTextPayload += `${service.name} (Qty: ${quantity}) - ₹${cost.toFixed(0)}\n`;
         }
     });
     
-    const orderDate = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    const localTimeStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
     
-    // Template parameters matching EmailJS expectations
-    const templateParams = {
+    const templateParameters = {
         to_name: fullname.value.trim(),
         to_email: email.value.trim(),
         customer_phone: phone.value.trim(),
-        order_details: orderDetailsText,
-        total_amount: `₹${totalCost.toFixed(0)}`,
-        order_date: orderDate
+        order_details: orderTextPayload,
+        total_amount: `₹${finalBillSum.toFixed(0)}`,
+        order_date: localTimeStr
     };
     
-    // Toggle loading button state
     const submitBtn = document.getElementById('book-submit-btn');
     const submitBtnText = submitBtn.querySelector('span');
     const submitBtnIcon = submitBtn.querySelector('i');
@@ -431,52 +400,47 @@ function handleFormSubmit(e) {
     submitBtnText.textContent = 'Processing...';
     submitBtnIcon.className = 'fa-solid fa-spinner fa-spin';
     
-    // 4. Send Confirmation Email
-    if (emailjsConfig.publicKey && emailjsConfig.serviceId && emailjsConfig.templateId) {
-        // Send via actual EmailJS SDK
-        emailjs.send(emailjsConfig.serviceId, emailjsConfig.templateId, templateParams)
+    if (ejsSettings.publicKey && ejsSettings.serviceId && ejsSettings.templateId) {
+        emailjs.send(ejsSettings.serviceId, ejsSettings.templateId, templateParameters)
             .then(() => {
-                showToast('Booking Successful!', `Confirmation sent to ${email.value.trim()}`, 'success');
-                resetFormAndCart();
+                showNotification('Booking Successful!', `Confirmation sent to ${email.value.trim()}`, 'success');
+                clearFormAndCart();
             })
-            .catch((error) => {
-                console.error('EmailJS Error:', error);
-                showToast('Email Error', 'Failed to send confirmation. Order placed anyway.', 'error');
-                resetFormAndCart(); // Reset anyway since booking succeeded locally
+            .catch((err) => {
+                console.error('EmailJS service failed:', err);
+                showNotification('Email Error', 'Failed to send confirmation. Order placed anyway.', 'error');
+                clearFormAndCart();
             })
             .finally(() => {
-                resetSubmitBtnState(submitBtn, submitBtnText, submitBtnIcon);
+                restoreSubmitBtn(submitBtn, submitBtnText, submitBtnIcon);
             });
     } else {
-        // Simulation Mode
         setTimeout(() => {
             console.log('--- EmailJS Simulation Mode ---');
-            console.log('Template Params Sent:', templateParams);
+            console.log('Template Params Sent:', templateParameters);
             
-            // Show a custom modal or detailed toast illustrating what template values were sent
-            showSimulationSuccessModal(templateParams);
+            displaySimSuccessModal(templateParameters);
             
-            resetFormAndCart();
-            resetSubmitBtnState(submitBtn, submitBtnText, submitBtnIcon);
+            clearFormAndCart();
+            restoreSubmitBtn(submitBtn, submitBtnText, submitBtnIcon);
         }, 1500);
     }
 }
 
-function resetSubmitBtnState(btn, textSpan, iconSpan) {
+function restoreSubmitBtn(btn, textSpan, iconSpan) {
     btn.disabled = false;
-    textSpan.textContent = 'Book Now';
+    textSpan.textContent = 'Place Booking';
     iconSpan.className = 'fa-solid fa-circle-check';
 }
 
-function resetFormAndCart() {
+function clearFormAndCart() {
     bookingForm.reset();
-    cart = {};
-    updateCartUI();
-    renderServices();
+    orderCart = {};
+    refreshCartUI();
+    drawServices();
 }
 
-function showSimulationSuccessModal(params) {
-    // Create a beautiful modal showing order confirmation simulation details
+function displaySimSuccessModal(params) {
     const simModal = document.createElement('div');
     simModal.className = 'modal-overlay open';
     simModal.innerHTML = `
@@ -519,27 +483,23 @@ ${params.order_details}
     document.body.appendChild(simModal);
 }
 
-// ==========================================================================
-// Input Error Styling Functions
-// ==========================================================================
-function showFieldError(input, message) {
+// Error state styling
+function markFieldError(input, msg) {
     const group = input.closest('.form-group');
     group.classList.add('error');
     const errorSpan = group.querySelector('.error-msg');
-    errorSpan.textContent = message;
+    errorSpan.textContent = msg;
 }
 
-function clearFieldError(input) {
+function resetFieldError(input) {
     const group = input.closest('.form-group');
     group.classList.remove('error');
     const errorSpan = group.querySelector('.error-msg');
     errorSpan.textContent = '';
 }
 
-// ==========================================================================
-// Toast Notifications System
-// ==========================================================================
-function showToast(title, message, type = 'info') {
+// Display dynamic toast notification alerts
+function showNotification(title, message, type = 'info') {
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     
@@ -557,7 +517,6 @@ function showToast(title, message, type = 'info') {
     
     toastContainer.appendChild(toast);
     
-    // Auto remove toast after 4s
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateX(50px)';
@@ -567,13 +526,11 @@ function showToast(title, message, type = 'info') {
     }, 4000);
 }
 
-// ==========================================================================
-// Intersection Observer for Active Nav State
-// ==========================================================================
-function setupIntersectionObserver() {
+// Spy on scroll state to highlight active menu item
+function initScrollSpy() {
     const sections = document.querySelectorAll('section[id]');
     
-    const options = {
+    const settings = {
         threshold: 0.3,
         rootMargin: "-20% 0px -50% 0px"
     };
@@ -581,26 +538,24 @@ function setupIntersectionObserver() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
+                const sectionId = entry.target.getAttribute('id');
                 navLinks.forEach(link => {
                     link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
+                    if (link.getAttribute('href') === `#${sectionId}`) {
                         link.classList.add('active');
                     }
                 });
             }
         });
-    }, options);
+    }, settings);
     
-    sections.forEach(section => {
-        observer.observe(section);
+    sections.forEach(sec => {
+        observer.observe(sec);
     });
 }
 
-// ==========================================================================
-// Achievements Stats Count-Up Animation
-// ==========================================================================
-function setupStatsAnimation() {
+// Animate achievements numbers when scrolled into view
+function initNumbersAnimation() {
     const statsSection = document.querySelector('.achievements-section');
     const statsNumbers = document.querySelectorAll('.stat-number');
     let animated = false;
@@ -611,17 +566,17 @@ function setupStatsAnimation() {
                 animated = true;
                 statsNumbers.forEach(stat => {
                     const target = parseInt(stat.getAttribute('data-target'), 10);
-                    const duration = 1500; // ms
+                    const duration = 1500;
                     const stepTime = Math.max(Math.floor(duration / target), 10);
-                    let current = 0;
+                    let val = 0;
                     
-                    const timer = setInterval(() => {
-                        current += 1;
-                        if (current >= target) {
+                    const counterTimer = setInterval(() => {
+                        val += 1;
+                        if (val >= target) {
                             stat.textContent = target + '+';
-                            clearInterval(timer);
+                            clearInterval(counterTimer);
                         } else {
-                            stat.textContent = current + '+';
+                            stat.textContent = val + '+';
                         }
                     }, stepTime);
                 });
