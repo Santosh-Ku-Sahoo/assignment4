@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- 
+    AquaBreeze Laundry - Assignment 4
+    Author: Santosh Kumar Sahoo
+    
+    This is the main HTML page for my laundry service website.
+    I structured it with a sticky navbar at the top, then a big hero
+    section, followed by stats, about us, the booking/cart area,
+    contact info, and a footer. There's also a settings modal for
+    EmailJS and a toast container for notifications.
+-->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,24 +19,35 @@
     <meta name="description"
         content="Affordable laundry and dry cleaning services in Noida. Easy online booking, quick home pickup, and eco-friendly cleaning.">
     <!-- FontAwesome Icons -->
+    <!-- I'm using FontAwesome 6 here because it has a huge icon library and makes the UI look polished -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <!-- I picked these two fonts because they look clean and modern, good for a service website -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <!-- Custom Style Sheet -->
+    <!-- All my custom styles go in style.css - keeping things separate from the markup -->
     <link rel="stylesheet" href="style.css">
     <!-- EmailJS SDK CDN -->
+    <!-- I need this library so I can send emails directly from the browser without a backend server -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 
 <body>
 
-    <!-- Header Navigation -->
+    <!-- ============================================================= -->
+    <!-- NAVBAR SECTION -->
+    <!-- I'm using a fixed navbar with a glassmorphism effect for a modern look. -->
+    <!-- The nav has the brand logo on the left, links in the center, and -->
+    <!-- user profile + settings + hamburger on the right side. -->
+    <!-- ============================================================= -->
     <header class="navbar-container">
         <nav class="navbar" id="navbar">
+
+            <!-- Brand logo area - the soap icon felt fitting for a laundry service -->
             <div class="nav-brand">
                 <div class="logo-icon">
                     <i class="fa-solid fa-soap"></i>
@@ -33,6 +55,7 @@
                 <span class="logo-text">Aqua<span>Breeze</span></span>
             </div>
 
+            <!-- Navigation links - these scroll to the corresponding sections on the page -->
             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
                 <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
@@ -40,16 +63,23 @@
                 <li class="nav-item"><a href="#contact" class="nav-link">Contact Us</a></li>
             </ul>
 
+            <!-- Right side of the nav: user info, settings gear, and mobile hamburger -->
             <div class="nav-right">
+
+                <!-- I'm showing the user's name with an avatar icon so it feels more personal -->
                 <div class="user-profile">
                     <div class="avatar">
                         <i class="fa-solid fa-user-tie"></i>
                     </div>
                     <span class="username" id="username-display">Santosh</span>
                 </div>
+
+                <!-- Settings button opens the EmailJS config modal -->
                 <button class="settings-btn" id="open-settings-btn" title="EmailJS Settings">
                     <i class="fa-solid fa-cog"></i>
                 </button>
+
+                <!-- Hamburger menu for mobile - three bars that toggle the nav-menu visibility -->
                 <div class="hamburger" id="hamburger">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -59,18 +89,35 @@
         </nav>
     </header>
 
-    <!-- Main Content -->
+    <!-- ============================================================= -->
+    <!-- MAIN CONTENT STARTS HERE -->
+    <!-- Everything visible on the page lives inside this <main> tag -->
+    <!-- ============================================================= -->
     <main>
 
-        <!-- Main Hero -->
+        <!-- ========================================================= -->
+        <!-- HERO SECTION -->
+        <!-- This is the first thing users see when they land on the page, -->
+        <!-- so I made it eye-catching with a big headline, a call-to-action -->
+        <!-- button, and some floating info cards on the hero image. -->
+        <!-- ========================================================= -->
         <section class="hero-section" id="home">
             <div class="hero-container">
+
+                <!-- Left side: text content, buttons, feature highlights -->
                 <div class="hero-content">
+                    <!-- Small badge at the top to highlight the eco-friendly angle -->
                     <span class="badge"><i class="fa-solid fa-sparkles"></i> Clean & Eco-Friendly Care</span>
+
+                    <!-- Main heading - I used a <br> to break it into two lines for visual impact -->
                     <h1 class="hero-title">Fresh Clothes, <br><span>Made Easy.</span></h1>
+
+                    <!-- Short description paragraph explaining what the service does -->
                     <p class="hero-desc">
                         Get premium laundry and dry cleaning services delivered right to your home. We wash, fold, iron, and dry clean your garments with the utmost care, saving you time.
                     </p>
+
+                    <!-- Two CTA buttons: primary one scrolls to booking, secondary goes to services list -->
                     <div class="hero-actions">
                         <button class="btn btn-primary" id="hero-cta-btn">
                             <span>Book a Service Today</span>
@@ -81,6 +128,7 @@
                         </a>
                     </div>
 
+                    <!-- Quick feature highlights - these little items reassure the user right away -->
                     <div class="hero-features">
                         <div class="feat-item">
                             <i class="fa-solid fa-truck-fast"></i>
@@ -96,9 +144,14 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Right side: hero image with floating info bubbles -->
                 <div class="hero-image-container">
                     <div class="image-wrapper">
+                        <!-- Main hero image - I put it in assets folder to keep things organized -->
                         <img src="assets/laundry_hero.png" alt="AquaBreeze Modern Laundry Service" class="hero-img">
+
+                        <!-- Floating card #1: shows express delivery info, positioned via CSS -->
                         <div class="floating-card bubble-1">
                             <i class="fa-solid fa-circle-check"></i>
                             <div>
@@ -106,6 +159,8 @@
                                 <p>Ready in 24 hours</p>
                             </div>
                         </div>
+
+                        <!-- Floating card #2: shows rating, also positioned with CSS -->
                         <div class="floating-card bubble-2">
                             <i class="fa-solid fa-star"></i>
                             <div>
@@ -118,9 +173,17 @@
             </div>
         </section>
 
-        <!-- Achievement Stats -->
+        <!-- ========================================================= -->
+        <!-- STATS / ACHIEVEMENTS SECTION -->
+        <!-- I added this section right below the hero to build trust. -->
+        <!-- Showing numbers like "240+ Happy Customers" makes the brand -->
+        <!-- feel more established. The data-target attribute is used by -->
+        <!-- my JS to do a counting animation on scroll. -->
+        <!-- ========================================================= -->
         <section class="achievements-section">
             <div class="achievements-container">
+
+                <!-- Stat card 1: number of laundry services offered -->
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
                         <i class="fa-solid fa-shirt"></i>
@@ -131,6 +194,7 @@
                     </div>
                 </div>
 
+                <!-- Stat card 2: happy customer count -->
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
                         <i class="fa-solid fa-users"></i>
@@ -141,6 +205,7 @@
                     </div>
                 </div>
 
+                <!-- Stat card 3: years in business -->
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
                         <i class="fa-solid fa-calendar-check"></i>
@@ -153,14 +218,25 @@
             </div>
         </section>
 
-        <!-- Why Choose Us -->
+        <!-- ========================================================= -->
+        <!-- ABOUT / WHY CHOOSE US SECTION -->
+        <!-- This part explains what makes AquaBreeze different from other -->
+        <!-- laundry services. I went with three cards in a grid layout -->
+        <!-- to keep it visually balanced. Each card has an icon, heading, -->
+        <!-- and a short paragraph. -->
+        <!-- ========================================================= -->
         <section class="about-section" id="about">
+            <!-- Section header with subtitle, main title, and a decorative underline -->
             <div class="section-header">
                 <span class="sub-title">Our Quality</span>
                 <h2>Why Choose AquaBreeze?</h2>
                 <div class="header-line"></div>
             </div>
+
+            <!-- Three cards in a grid, each highlighting a different USP -->
             <div class="about-grid">
+
+                <!-- Card 1: gentle detergents -->
                 <div class="about-card">
                     <div class="about-card-icon">
                         <i class="fa-solid fa-soap"></i>
@@ -168,6 +244,8 @@
                     <h3>Gentle Detergents</h3>
                     <p>We wash clothes with premium, mild detergents and softeners that protect delicate fabric fibers and prevent any skin irritation.</p>
                 </div>
+
+                <!-- Card 2: temperature-controlled washing -->
                 <div class="about-card">
                     <div class="about-card-icon">
                         <i class="fa-solid fa-temperature-empty"></i>
@@ -175,6 +253,8 @@
                     <h3>Optimal Warmth</h3>
                     <p>Different materials need different wash cycles. We check fabric tags and run washes at target temperatures for perfect cleanliness.</p>
                 </div>
+
+                <!-- Card 3: eco-friendly approach -->
                 <div class="about-card">
                     <div class="about-card-icon">
                         <i class="fa-solid fa-leaf"></i>
@@ -185,7 +265,14 @@
             </div>
         </section>
 
-        <!-- Service Booking Section -->
+        <!-- ========================================================= -->
+        <!-- SERVICE BOOKING SECTION -->
+        <!-- This is the main interactive part of the page. It has two -->
+        <!-- columns: on the left is the services grid (items are rendered -->
+        <!-- dynamically by app.js), and on the right is the cart summary -->
+        <!-- plus the booking form. The user picks services, fills out -->
+        <!-- their info, and submits the order. -->
+        <!-- ========================================================= -->
         <section class="booking-section" id="services">
             <div class="section-header">
                 <span class="sub-title">Online Order</span>
@@ -194,24 +281,33 @@
             </div>
 
             <div class="booking-container">
+
+                <!-- Left column: the services catalog -->
                 <div class="services-list-container">
                     <div class="services-card-header">
                         <h3>Our Services</h3>
                         <p class="subtitle-hint">Select items and quantities below to build your cart.</p>
                     </div>
 
+                    <!-- Services grid: items are generated dynamically by app.js -->
+                    <!-- I left this div empty because the JS loops through a services array -->
+                    <!-- and creates the cards on page load -->
                     <div class="services-items-grid" id="services-grid">
                         <!-- Services dynamically generated in app.js -->
                     </div>
 
+                    <!-- Small info tip at the bottom of the services list -->
                     <div class="services-card-footer">
                         <i class="fa-solid fa-info-circle"></i>
                         <span>Simply tap "Add Items" to start your order and update quantities as needed.</span>
                     </div>
                 </div>
 
+                <!-- Right column: cart + booking form stacked vertically -->
                 <div class="cart-and-form-container">
 
+                <!-- Cart section: shows empty state initially, app.js populates this -->
+                <!-- when the user adds services from the grid on the left -->
                 <div class="cart-summary-card">
                     <div class="cart-header">
                         <h3 class="card-title"><i class="fa-solid fa-shopping-basket"></i> Selected Services</h3>
@@ -219,6 +315,7 @@
                     </div>
 
                         <!-- Dynamic Cart List -->
+                        <!-- This div gets filled by app.js whenever the user adds/removes items -->
                         <div class="cart-items-list" id="cart-items-list">
                             <div class="empty-cart-state">
                                 <i class="fa-solid fa-basket-shopping"></i>
@@ -226,20 +323,25 @@
                             </div>
                         </div>
 
-                        <!-- Bottom of First Div: Total Amount -->
+                        <!-- Bottom of cart: shows the running total, updated live by JS -->
                         <div class="cart-total-row">
                             <span>Estimated Total:</span>
                             <span class="total-amount" id="total-amount">₹0</span>
                         </div>
                     </div>
 
+                    <!-- Booking form card: collects customer details before placing the order -->
                     <div class="booking-form-card">
                     <div class="form-header">
                         <h3 class="card-title"><i class="fa-solid fa-calendar-alt"></i> Contact Details</h3>
                         <p>Fill out the form below to confirm your pickup slot.</p>
                     </div>
 
+                        <!-- I added novalidate to the form because I handle validation myself in JS -->
+                        <!-- The browser's default validation popups don't match my design, so I do it manually -->
                         <form id="booking-form" novalidate>
+
+                            <!-- Full name field -->
                             <div class="form-group">
                                 <label for="fullname">Full Name</label>
                                 <div class="input-wrapper">
@@ -249,6 +351,7 @@
                                 <span class="error-msg" id="fullname-error"></span>
                             </div>
 
+                            <!-- Email field - needed for sending the confirmation via EmailJS -->
                             <div class="form-group">
                                 <label for="email">Email Address</label>
                                 <div class="input-wrapper">
@@ -258,6 +361,7 @@
                                 <span class="error-msg" id="email-error"></span>
                             </div>
 
+                            <!-- Phone number field -->
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
                                 <div class="input-wrapper">
@@ -267,6 +371,7 @@
                                 <span class="error-msg" id="phone-error"></span>
                             </div>
 
+                            <!-- Submit button - triggers form validation and then sends the booking -->
                             <button type="submit" class="btn btn-primary btn-block" id="book-submit-btn">
                             <span>Place Booking</span>
                             <i class="fa-solid fa-circle-check"></i>
@@ -278,7 +383,12 @@
             </div>
         </section>
 
-        <!-- Contact Details Section -->
+        <!-- ========================================================= -->
+        <!-- CONTACT SECTION -->
+        <!-- A simple grid of contact info cards so users know how to -->
+        <!-- reach AquaBreeze. I included location, phone, email, and -->
+        <!-- working hours - the basics that any service business needs. -->
+        <!-- ========================================================= -->
     <section class="contact-section" id="contact">
         <div class="section-header">
             <span class="sub-title">Support Team</span>
@@ -288,6 +398,8 @@
 
             <div class="contact-container">
                 <div class="contact-info-grid">
+
+                    <!-- Location card -->
                     <div class="contact-item-card">
                         <i class="fa-solid fa-map-location-dot"></i>
                         <div>
@@ -295,6 +407,8 @@
                             <p>Shop 14, Block C, Sector 18, Noida, Uttar Pradesh, 201301</p>
                         </div>
                     </div>
+
+                    <!-- Phone card -->
                     <div class="contact-item-card">
                         <i class="fa-solid fa-phone-volume"></i>
                         <div>
@@ -302,6 +416,8 @@
                             <p>+91 1800 120 9274</p>
                         </div>
                     </div>
+
+                    <!-- Email card -->
                     <div class="contact-item-card">
                         <i class="fa-solid fa-envelope-open-text"></i>
                         <div>
@@ -309,6 +425,8 @@
                             <p>support@aquabreeze-laundry.com</p>
                         </div>
                     </div>
+
+                    <!-- Working hours card -->
                     <div class="contact-item-card">
                         <i class="fa-solid fa-clock"></i>
                         <div>
@@ -322,7 +440,11 @@
 
     </main>
 
-    <!-- Footer Section -->
+    <!-- ============================================================= -->
+    <!-- FOOTER -->
+    <!-- Kept it simple - just the logo and a copyright line. -->
+    <!-- I didn't want to overcomplicate the footer for this project. -->
+    <!-- ============================================================= -->
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -335,7 +457,13 @@
         </div>
     </footer>
 
-    <!-- Configurations Modal -->
+    <!-- ============================================================= -->
+    <!-- EMAILJS SETTINGS MODAL -->
+    <!-- This modal pops up when the user clicks the gear icon in the navbar. -->
+    <!-- Users can enter their EmailJS API keys here so that booking -->
+    <!-- confirmations are sent as real emails. If they don't fill this -->
+    <!-- out, the app runs in simulation mode (just logs to console). -->
+    <!-- ============================================================= -->
     <div class="modal-overlay" id="settings-modal">
         <div class="modal-card">
             <div class="modal-header">
@@ -343,26 +471,38 @@
                 <button class="close-modal-btn" id="close-settings-btn">&times;</button>
             </div>
             <div class="modal-body">
+                <!-- Brief explanation so the user knows what this modal is for -->
                 <p class="modal-intro">
                     This form links your EmailJS credentials for order confirmation emails. Enter the required parameters below to send real emails. Otherwise, it runs in <strong>Simulation Mode</strong>.
                 </p>
+
+                <!-- Public Key input -->
                 <div class="form-group">
                     <label for="ejs-public-key">Public Key (User ID)</label>
                     <input type="text" id="ejs-public-key" placeholder="e.g. user_abcdef123456">
                 </div>
+
+                <!-- Service ID input -->
                 <div class="form-group">
                     <label for="ejs-service-id">Service ID</label>
                     <input type="text" id="ejs-service-id" placeholder="e.g. service_gmail">
                 </div>
+
+                <!-- Template ID input -->
                 <div class="form-group">
                     <label for="ejs-template-id">Template ID</label>
                     <input type="text" id="ejs-template-id" placeholder="e.g. template_laundry_order">
                 </div>
+
+                <!-- Save and Clear buttons for the credentials -->
                 <div class="settings-actions">
                     <button class="btn btn-secondary" id="ejs-clear-btn">Clear Credentials</button>
                     <button class="btn btn-primary" id="ejs-save-btn">Save Credentials</button>
                 </div>
 
+                <!-- Info box listing the template parameters that get sent to EmailJS -->
+                <!-- I included this so the user knows exactly what variables to use -->
+                <!-- when setting up their email template on the EmailJS dashboard -->
                 <div class="info-alert">
                     <i class="fa-solid fa-info-circle"></i>
                     <div>
@@ -381,10 +521,15 @@
         </div>
     </div>
 
-    <!-- Toast Container -->
+    <!-- ============================================================= -->
+    <!-- TOAST CONTAINER -->
+    <!-- This is where popup notifications appear (success, error, etc). -->
+    <!-- It's an empty div - app.js creates and inserts toast elements -->
+    <!-- into this container whenever it needs to show a message. -->
+    <!-- ============================================================= -->
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- Main Logic Script -->
+    <!-- Main application logic - handles cart, form validation, EmailJS integration, etc. -->
     <script src="app.js"></script>
 </body>
 
